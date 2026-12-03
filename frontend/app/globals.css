@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Paleta heredada de la propuesta de Argo: papel, tinta y un verde azulado como único acento. */
+:root {
+  --paper: #fcfbf8;
+  --ink: #1a1917;
+  --text: #2b2a27;
+  --muted: #6c6962;
+  --line: #e6e2da;
+  --edge: #8a857c; /* bordes de controles, 3,5:1 sobre el papel */
+  --accent: #0f6e6a;
+  --on-accent: #ffffff;
+  --risk: #a4262c;
+  --risk-band: rgb(164 38 44 / 0.16);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131416;
+    --ink: #ecebe7;
+    --text: #d9d7d1;
+    --muted: #9c9a93;
+    --line: #2a2d32;
+    --edge: #6b6760;
+    --accent: #5fc7be;
+    --on-accent: #131416;
+    --risk: #ff8a80;
+    --risk-band: rgb(255 138 128 / 0.18);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-risk: var(--risk);
+  --font-serif: var(--font-source-serif), Georgia, serif;
+}
+
+body {
+  background: var(--paper);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+a[href], button, summary, select, label[for], input[type="file"] {
+  cursor: pointer;
+}
+:disabled, [aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
