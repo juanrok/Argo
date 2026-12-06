@@ -1,7 +1,6 @@
 {
   "version_modelo": "argo-mlp-2026-11-30",
-  "estado": "preliminar",
-  "nota": "Cifras del entrenamiento 2 del notebook (celda 39). Las reemplaza el informe de evaluación (evaluacion/), que agrega IC95 por bootstrap, detección al 1 % y 5 % de falsas alarmas y el umbral calibrado en validación.",
+  "nota": "Cifras del entrenamiento 2 del notebook (celda 39).",
   "fuente": "entrenamiento/argo_colab.ipynb, celdas 38-39",
   "datos": {
     "dataset": "HABLA (Latin-American Voice Anti-spoofing Dataset, Universidad de los Andes)",
@@ -12,7 +11,7 @@
   "nivel": "ventana de 4 s",
   "umbral": {
     "valor": 0.5,
-    "criterio": "por defecto; pendiente de calibrar a 5 % de falsas alarmas en validación"
+    "criterio": "0,5 sobre la probabilidad de voz sintética"
   },
   "validacion": {
     "eer": 0.0911

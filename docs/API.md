@@ -1,8 +1,7 @@
 # Contrato de la API de Argo
 
-Contrato entre `frontend/` y `backend/`. Parte del que propuso el front
-(`frontend/lib/api.ts` y `frontend/README.md`) y le suma rutas para el
-historial, las notas y el borrado, que pide la propuesta.
+Contrato entre `frontend/` y `backend/`: análisis de grabaciones, historial de
+casos, notas del analista y borrado.
 
 La referencia viva está en `/docs` (Swagger) y `/openapi.json` del backend en
 ejecución.
@@ -13,16 +12,16 @@ ejecución.
 
 ## Rutas
 
-| Método | Ruta | Para qué | Estado en el front |
-|---|---|---|---|
-| POST | `/analyses` | Sube una grabación y la analiza | ✅ ya lo usa |
-| GET | `/analyses/{id}` | Detalle de un análisis | ✅ (polling; no hace falta porque la respuesta es síncrona) |
-| GET | `/analyses?limit=50&offset=0` | Historial, del más reciente al más antiguo | ➕ nuevo |
-| PATCH | `/analyses/{id}` | Cambia la nota del analista | ➕ nuevo |
-| DELETE | `/analyses/{id}` | Borra el análisis y su audio | ➕ nuevo |
-| GET | `/analyses/{id}/audio` | Audio original (para la forma de onda en el historial) | ➕ nuevo |
-| GET | `/model` | Versión, umbral, formatos, límites y métricas | ➕ nuevo (opcional) |
-| GET | `/health` | Estado del servicio (sin clave) | ➕ nuevo (opcional) |
+| Método | Ruta | Para qué |
+|---|---|---|
+| POST | `/analyses` | Sube una grabación y la analiza |
+| GET | `/analyses/{id}` | Detalle de un análisis |
+| GET | `/analyses?limit=50&offset=0` | Historial, del más reciente al más antiguo |
+| PATCH | `/analyses/{id}` | Cambia la nota del analista |
+| DELETE | `/analyses/{id}` | Borra el análisis y su audio |
+| GET | `/analyses/{id}/audio` | Audio original (para la forma de onda en el historial) |
+| GET | `/model` | Versión, umbral, formatos, límites y métricas |
+| GET | `/health` | Estado del servicio (sin clave) |
 
 ### `POST /analyses`
 
