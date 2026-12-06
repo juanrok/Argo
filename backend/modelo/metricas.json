@@ -1,0 +1,31 @@
+{
+  "version_modelo": "argo-mlp-2026-11-30",
+  "estado": "preliminar",
+  "nota": "Cifras del entrenamiento 2 del notebook (celda 39). Las reemplaza el informe de evaluación (evaluacion/), que agrega IC95 por bootstrap, detección al 1 % y 5 % de falsas alarmas y el umbral calibrado en validación.",
+  "fuente": "entrenamiento/argo_colab.ipynb, celdas 38-39",
+  "datos": {
+    "dataset": "HABLA (Latin-American Voice Anti-spoofing Dataset, Universidad de los Andes)",
+    "submuestra_audios": 4200,
+    "particion": "por hablante; Diff y TTS-VC solo en prueba (generadores no vistos)",
+    "canal_telefonico": true
+  },
+  "nivel": "ventana de 4 s",
+  "umbral": {
+    "valor": 0.5,
+    "criterio": "por defecto; pendiente de calibrar a 5 % de falsas alarmas en validación"
+  },
+  "validacion": {
+    "eer": 0.0911
+  },
+  "prueba": {
+    "eer": 0.1213,
+    "eer_por_generador": {
+      "CycleGAN": 0.0305,
+      "StarGAN": 0.0578,
+      "TTS": 0.0663,
+      "Diff": 0.2069,
+      "TTS-VC": 0.0200
+    },
+    "generadores_no_vistos": ["Diff", "TTS-VC"]
+  }
+}

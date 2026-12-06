@@ -1,0 +1,9 @@
+# Dependencias completas (modelo real).
+# torch y torchaudio deben ser la misma versión. torchaudio llega hasta 2.11.
+# - Windows/Mac: pip install -r requirements.txt  (torch CPU)
+# - GPU NVIDIA:  pip install torch==2.11.0 torchaudio==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+#                y luego pip install -r requirements.txt
+-r requirements-base.txt
+torch==2.11.0
+torchaudio==2.11.0
+transformers>=5,<6
