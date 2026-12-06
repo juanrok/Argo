@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Configuración local y secretos
+.env
+.env.local
+
+# Datos de ejecución del backend (casos y audios subidos)
+backend/data/
+
+# Datos pesados de evaluación (embeddings, audios del dataset)
+evaluacion/datos/
+*.npz
+*.rar
+
+# Node / Next.js
+node_modules/
+.next/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini

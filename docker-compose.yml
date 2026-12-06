@@ -1,0 +1,15 @@
+# Backend de Argo en Docker (CPU). Desde la raíz del repo:
+#   docker compose up --build        -> http://localhost:8000/docs
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      ARGO_CORS_ORIGINS: "http://localhost:3000"
+      # ARGO_API_KEY: "cambiar"
+      # ARGO_UMBRAL: "0.5"
+    volumes:
+      - argo-data:/app/data
+volumes:
+  argo-data:
