@@ -85,12 +85,30 @@ Ver [`.env.example`](.env.example). Lo más importante:
 
 | Variable | Por defecto | Para qué |
 |---|---|---|
-| `ARGO_UMBRAL` | `umbral.valor` de `modelo/metricas.json` (0,5) | Umbral de decisión. Lo fija el informe de evaluación |
+| `ARGO_UMBRAL` | `umbral.valor` de `modelo/metricas.json` (0,5) | Umbral de decisión |
 | `ARGO_AGREGACION` | `mean` | `mean` o `max` para el riesgo de la llamada |
 | `ARGO_CORS_ORIGINS` | `http://localhost:3000` | URL del front |
 | `ARGO_API_KEY` | vacío (abierto) | Clave opcional (`X-API-Key`) |
 | `ARGO_SIMULADO` | `0` | `1` = detector falso, sin torch |
 | `ARGO_MAX_DURACION_S` / `ARGO_MAX_MB` | 180 / 25 | Límites de carga |
+
+## Despliegue para la demo (este PC + Cloudflare Tunnel)
+
+El backend corre en el PC con la RTX 4060 Ti y se publica con un túnel rápido
+de Cloudflare (gratis, sin cuenta). Hugging Face Spaces dejó de ser gratis para
+Spaces con Docker, y los planes gratuitos de Render, Railway o Koyeb dan
+512 MB de RAM o menos, y el modelo necesita unos 3 GB.
+
+```powershell
+winget install --id Cloudflare.cloudflared      # una sola vez
+.\backend\scripts\demo_local.ps1 -Front "https://<url-del-front>.vercel.app"
+```
+
+El script arranca el modelo, espera a `/health`, abre el túnel e imprime la
+URL `https://….trycloudflare.com`. Esa URL va en `NEXT_PUBLIC_API_URL` del
+front. Cambia cada vez que se reinicia el túnel, así que el día de la demo
+conviene arrancarlo temprano y no cerrarlo. Plan B sin internet:
+`-SinTunel`, con el front en `localhost:3000`.
 
 ## Docker
 
@@ -114,6 +132,5 @@ extractor ya descargado, así que arranca sin conexión. Corre con el usuario
   llamada larga agotaba la memoria.
 - **Un análisis a la vez** (lock): el modelo ocupa ~1,2 GB; las peticiones
   concurrentes esperan su turno.
-- **Umbral fuera del código**: vive en `modelo/metricas.json`. El informe
-  calibra el punto de operación (5 % de falsas alarmas en validación) y el
-  backend lo toma sin tocar código.
+- **Umbral fuera del código**: vive en `modelo/metricas.json` (o en
+  `ARGO_UMBRAL`), así que el punto de operación se cambia sin tocar código.

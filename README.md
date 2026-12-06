@@ -32,9 +32,9 @@ grabación ─► mono, 16 kHz ─► canal telefónico simulado (300–3400 Hz,
 
 ```
 backend/        API FastAPI + modelo (ver backend/README.md)
-frontend/       Panel en Next.js (rama frontend/base)
+frontend/       Panel en Next.js
 entrenamiento/  Notebook de Colab y paquete del modelo entregado
-evaluacion/     Informe de métricas reproducible
+evaluacion/     Protocolo de evaluación y métricas
 docs/API.md     Contrato entre front y back
 ```
 
@@ -52,13 +52,12 @@ Sin torch, el backend corre en modo simulado con `ARGO_SIMULADO=1`
 (resultados falsos, misma forma). También se puede usar Docker:
 `docker compose up --build`.
 
-## Resultados (preliminares)
+## Resultados
 
 Modelo entregado, en una submuestra de HABLA con canal telefónico, a nivel de
 tramo de 4 s: **EER de prueba 12,1 %**. Por generador: CycleGAN 3,1 %,
 StarGAN 5,8 %, TTS 6,6 %, TTS-VC (no visto) 2,0 % y **Diff (no visto, de
-difusión) 20,7 %**. Las cifras con intervalos de confianza, la detección al
-1 % y al 5 % de falsas alarmas y las líneas base se publican en `evaluacion/`.
+difusión) 20,7 %**. El detalle está en `backend/modelo/metricas.json`.
 
 ## Límites
 
@@ -87,4 +86,3 @@ Como pide el curso, declaramos dónde las usamos:
   escritos con apoyo de Claude (Anthropic) mediante Claude Code. El equipo
   revisó el código, corrió las pruebas y verificó que el detector da los
   mismos resultados que el modelo entregado.
-- *Pendiente de completar por cada integrante*: entrenamiento, frontend e informe.
