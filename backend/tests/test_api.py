@@ -50,7 +50,7 @@ def test_health(cliente):
 
 def test_info_modelo(cliente):
     d = cliente.get("/model").json()
-    assert d["threshold"] == 0.5               # metricas.json trae 0.5
+    assert d["threshold"] == d["metrics"]["umbral"]["valor"]   # el umbral sale de metricas.json
     assert d["aggregation"] == "mean"
     assert {".wav", ".mp3", ".ogg"} <= set(d["formats"])
     assert d["max_file_mb"] == 25

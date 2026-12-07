@@ -24,7 +24,7 @@ grabación ─► mono, 16 kHz ─► canal telefónico simulado (300–3400 Hz,
 | Tema del curso | Dónde está |
 |---|---|
 | Partición sin fugas (semana 4) | Split por hablante; generadores Diff y TTS-VC solo en prueba (`entrenamiento/`) |
-| Evaluación contra línea base, IC por bootstrap (semana 6) | `evaluacion/` |
+| Evaluación contra línea base, IC por bootstrap (semana 6) | `evaluacion/INFORME.md` |
 | Redes neuronales y retropropagación (semana 7) | El MLP entrenado con Adam y BCE ponderada (`entrenamiento/`) |
 | Representaciones preentrenadas (semana 10) | XLS-R como extractor de características congelado |
 
@@ -34,7 +34,7 @@ grabación ─► mono, 16 kHz ─► canal telefónico simulado (300–3400 Hz,
 backend/        API FastAPI + modelo (ver backend/README.md)
 frontend/       Panel en Next.js
 entrenamiento/  Notebook de Colab y paquete del modelo entregado
-evaluacion/     Protocolo de evaluación y métricas
+evaluacion/     Informe de métricas y script que lo reproduce
 docs/API.md     Contrato entre front y back
 ```
 
@@ -54,10 +54,20 @@ Sin torch, el backend corre en modo simulado con `ARGO_SIMULADO=1`
 
 ## Resultados
 
-Modelo entregado, en una submuestra de HABLA con canal telefónico, a nivel de
-tramo de 4 s: **EER de prueba 12,1 %**. Por generador: CycleGAN 3,1 %,
-StarGAN 5,8 %, TTS 6,6 %, TTS-VC (no visto) 2,0 % y **Diff (no visto, de
-difusión) 20,7 %**. El detalle está en `backend/modelo/metricas.json`.
+Medidos en una submuestra de HABLA con canal telefónico, por audio, con
+hablantes que el modelo no vio. El informe completo está en
+[`evaluacion/INFORME.md`](evaluacion/INFORME.md).
+
+| | EER (IC95) | Detección con 1 % de falsas alarmas |
+|---|---|---|
+| **Argo** | **8,0 %** (6,4–9,8) | **85,7 %** |
+| Línea base MFCC + regresión logística | 41,3 % (38,0–44,3) | 1,3 % |
+| Siempre "falso" (acierta el 74,9 %) | 50 % | 0 % |
+
+- **Generadores no vistos en entrenamiento: EER de 9,4 %.** TTS-VC se detecta
+  casi siempre (98,6 %), pero el de **difusión (Diff) solo el 62 %**.
+- **Con el umbral del backend (0,348)**, Argo marca el 1,0 % de las voces reales
+  y detecta el 85,2 % de las sintéticas.
 
 ## Límites
 
@@ -82,7 +92,8 @@ difusión) 20,7 %**. El detalle está en `backend/modelo/metricas.json`.
 
 Como pide el curso, declaramos dónde las usamos:
 
-- **Backend, documentación y verificación** (`backend/`, `docs/`, READMEs):
-  escritos con apoyo de Claude (Anthropic) mediante Claude Code. El equipo
-  revisó el código, corrió las pruebas y verificó que el detector da los
-  mismos resultados que el modelo entregado.
+- **Backend, evaluación, documentación y verificación** (`backend/`,
+  `evaluacion/`, `docs/`, READMEs): escritos con apoyo de Claude (Anthropic)
+  mediante Claude Code. El equipo revisó el código, corrió las pruebas y
+  verificó que el detector y la evaluación reproducen los resultados del
+  modelo entregado.
