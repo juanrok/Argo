@@ -1,30 +1,65 @@
 {
   "version_modelo": "argo-mlp-2026-11-30",
-  "nota": "Cifras del entrenamiento 2 del notebook (celda 39).",
-  "fuente": "entrenamiento/argo_colab.ipynb, celdas 38-39",
+  "nota": "Cifras de evaluacion/evaluar.py sobre el entrenamiento 2. Detalle en evaluacion/resultados/metricas.json.",
   "datos": {
+    "fuente": "entrenamiento/argo_colab.ipynb, celdas 38-39 (cache argo_fix.npz)",
     "dataset": "HABLA (Latin-American Voice Anti-spoofing Dataset, Universidad de los Andes)",
-    "submuestra_audios": 4200,
-    "particion": "por hablante; Diff y TTS-VC solo en prueba (generadores no vistos)",
-    "canal_telefonico": true
+    "canal_telefonico": true,
+    "particion": "por hablante de origen; Diff y TTS-VC solo en prueba",
+    "ventanas": {
+      "train": 3179,
+      "val": 845,
+      "test": 1518
+    },
+    "audios": {
+      "train": 2393,
+      "val": 596,
+      "test": 1193
+    },
+    "hablantes": {
+      "train": 117,
+      "val": 25,
+      "test": 25
+    }
   },
-  "nivel": "ventana de 4 s",
+  "nivel": "audio (agregación de los tramos de 4 s)",
   "umbral": {
-    "valor": 0.5,
-    "criterio": "0,5 sobre la probabilidad de voz sintética"
-  },
-  "validacion": {
-    "eer": 0.0911
+    "valor": 0.3479,
+    "agregacion": "mean",
+    "criterio": "5 % de falsas alarmas en validación, por audio",
+    "umbral_fpr1_validacion": 0.4395
   },
   "prueba": {
-    "eer": 0.1213,
+    "eer": 0.0798,
+    "eer_ic95": [
+      0.0636,
+      0.0976
+    ],
+    "deteccion_fpr1": 0.8567,
+    "deteccion_fpr5": 0.8981,
+    "eer_vistos": 0.0301,
+    "eer_no_vistos": 0.0937,
     "eer_por_generador": {
-      "CycleGAN": 0.0305,
-      "StarGAN": 0.0578,
-      "TTS": 0.0663,
-      "Diff": 0.2069,
-      "TTS-VC": 0.0200
+      "CycleGAN": 0.0,
+      "StarGAN": 0.03,
+      "TTS": 0.0387,
+      "Diff": 0.1467,
+      "TTS-VC": 0.0134
     },
-    "generadores_no_vistos": ["Diff", "TTS-VC"]
+    "generadores_no_vistos": [
+      "Diff",
+      "TTS-VC"
+    ],
+    "punto_operacion": {
+      "falsas_alarmas": 0.01,
+      "deteccion": 0.8522,
+      "deteccion_por_generador": {
+        "CycleGAN": 1.0,
+        "StarGAN": 0.94,
+        "TTS": 0.9184,
+        "Diff": 0.62,
+        "TTS-VC": 0.9864
+      }
+    }
   }
 }

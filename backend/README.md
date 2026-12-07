@@ -85,7 +85,7 @@ Ver [`.env.example`](.env.example). Lo más importante:
 
 | Variable | Por defecto | Para qué |
 |---|---|---|
-| `ARGO_UMBRAL` | `umbral.valor` de `modelo/metricas.json` (0,5) | Umbral de decisión |
+| `ARGO_UMBRAL` | `umbral.valor` de `modelo/metricas.json` (0,3479, calibrado en `evaluacion/`) | Umbral de decisión |
 | `ARGO_AGREGACION` | `mean` | `mean` o `max` para el riesgo de la llamada |
 | `ARGO_CORS_ORIGINS` | `http://localhost:3000` | URL del front |
 | `ARGO_API_KEY` | vacío (abierto) | Clave opcional (`X-API-Key`) |

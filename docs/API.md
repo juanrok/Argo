@@ -46,7 +46,7 @@ minuto de audio en GPU y unos 7,5 s por minuto en CPU.
   "risk_score": 93.3,
   "label": "escalate",
   "aggregation": "mean",
-  "threshold": 0.5,
+  "threshold": 0.3479,
   "model_version": "argo-mlp-2026-11-30",
   "segments": [
     {"start_s": 0.0,  "end_s": 4.0,  "p_synthetic": 0.9636, "suspicious": true},
@@ -110,7 +110,7 @@ biométrico sensible.
 
 ```json
 {
-  "version": "argo-mlp-2026-11-30", "mode": "real", "threshold": 0.5,
+  "version": "argo-mlp-2026-11-30", "mode": "real", "threshold": 0.3479,
   "aggregation": "mean", "phone_channel": true, "window_s": 4.0,
   "formats": [".flac", ".mp3", ".ogg", ".wav"], "max_duration_s": 180.0,
   "max_file_mb": 25.0, "metrics": {"…": "backend/modelo/metricas.json"}, "notice": "…"
